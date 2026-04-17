@@ -89,7 +89,7 @@ section {
   transition: all 0.3s ease;
 }
 
-/* --- BOTÃO CURRÍCULO (ATUALIZADO PARA ROSA) --- */
+/* --- BOTÃO CURRÍCULO --- */
 .btn-cv {
     background-color: var(--Destaque--botoes);
     color: white;

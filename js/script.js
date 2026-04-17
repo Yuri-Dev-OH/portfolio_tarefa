@@ -1,61 +1,78 @@
 // =========================================================
-// 1. SUPABASE E VARIÁVEIS DE AMBIENTE
-// =========================================================
-const SUPABASE_URL = 'https://ncwvrsobqcsttourhwih.supabase.co';
-const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im5jd3Zyc29icWNzdHRvdXJod2loIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzMwODkyNTcsImV4cCI6MjA4ODY2NTI1N30.N74_hRf4dV9a32HKZduoUUAvEEXITxG594idNqhy_OA';
-const meuBanco = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-
-// =========================================================
-// 2. O CORAÇÃO DO SITE: AS LISTAS DE DADOS (JSON)
+// 1. AS LISTAS DE DADOS (JSON)
 // =========================================================
 let dadosPerfil = {
     nome: "Yuri Gonçalves",
     subtitulo: "Desenvolvedor de Software Multiplataforma",
-    foto: "img/yuri.png",
-    sobre: "Sou Yuri Gonçalves de Souza, estudante de Desenvolvimento de Software Multiplataforma na Fatec São José dos Campos. Entusiasta de tecnologia e hardware, busco aplicar meus conhecimentos em análise de dados e desenvolvimento web para criar soluções eficientes."
+    foto: "https://portfolio-ten-kappa-xnx9la2ft8.vercel.app/img/yuri.png",
+    sobre: "Sou Yuri Gonçalves de Souza, estudante de Desenvolvimento de Software Multiplataforma na Fatec São José dos Campos. Entusiasta de tecnologia e hardware, busco aplicar meus conhecimentos em análise de dados e desenvolvimento web para criar soluções eficientes. Atualmente, estou focado em conquistar minha primeira oportunidade profissional na área da computação.",
+    formacao: "• Técnico em Desenvolvimento de Sistemas - Etec São José dos Campos (02/2024 até 07/2025)\n• Curso Superior em Desenvolvimento de Software Multiplataforma - FATEC São José dos Campos (Em andamento: 08/2025 até 07/2028)",
+    contato: "yurigoncalvesds@gmail.com" 
 };
 
 let listaStacks = [
+    // Hard skill:
     { id: 1, nome: "Python", icone: "devicon-python-plain", descricao: "Análise de dados e backend com Flask." },
     { id: 2, nome: "MySQL", icone: "devicon-mysql-plain", descricao: "Modelagem e gerenciamento de bancos de dados." },
     { id: 3, nome: "HTML5", icone: "devicon-html5-plain", descricao: "Estruturas web semânticas e acessíveis." },
-    { id: 4, nome: "CSS3", icone: "devicon-css3-plain", descricao: "Design responsivo e animações modernas." }
+    { id: 4, nome: "CSS3", icone: "devicon-css3-plain", descricao: "Design responsivo e animações modernas." },
+    { id: 1773693304695, nome: "JavaScript", icone: "devicon-javascript-plain", descricao: "Cria interatividade e animações em páginas web." },
+    // Soft skill:
+    { id: 5, nome: "Trabalho em Equipe", icone: "devicon-github-original", descricao: "Experiência atuando com metodologias ágeis (Scrum) e gestão de projetos." }
 ];
 
 let listaProjetos = [
     {
         id: 1,
-        titulo: "CodeWave",
+        titulo: "Análise de Dados",
         resumo: "Visualização de dados demográficos de São José dos Campos.",
-        imagem: "img/codewave.png",
-        tags: ["Python", "Flask"],
+        imagem: "https://portfolio-ten-kappa-xnx9la2ft8.vercel.app/img/codewave.png",
+        tags: ["Python", "Flask", "Pandas"],
         link: "https://github.com/guilhermefpo/CodeWave",
-        descricaoCompleta: "O CodeWave é uma ferramenta de análise desenvolvida para transformar dados demográficos em gráficos intuitivos, facilitando a compreensão das estatísticas municipais."
+        descricaoCompleta: "Projeto CodeWave (API DSM Fatec SJC): Na primeira sprint, desenvolvi tabelas visuais com dados do IBGE e SidraPy usando Python (Pandas/Flask) no Google Colab, além de produzir o vídeo do MVP. Na segunda sprint, integrei as tabelas e o mapa dinâmico ao site, realizei a estilização da interface (UI/UX), atualizei a documentação no GitHub e gravei a demonstração das funcionalidades interativas. Na terceira sprint, criei as páginas Sobre e Review (com sistema de feedback), finalizei a organização do backlog no GitHub e produzi o vídeo de apresentação do produto finalizado."
+    },
+    {
+        id: 1776187256267,
+        titulo: "Cadastro de Normas Técnicas Aeronáuticas",
+        resumo: "Consiste em desenvolver uma plataforma web estruturada para centralizar, organizar e correlacionar requisitos normativos aeronáuticos.",
+        imagem: "https://portfolio-ten-kappa-xnx9la2ft8.vercel.app/img/api2.png",
+        tags: ["React", "TypeScript", "Node", "Prisma", "MySQL"],
+        link: "https://github.com/Giommn/CodeWave-2DSM-API",
+        descricaoCompleta: "Projeto em desenvolvimento.\n\n1° Sprint:\nResponsável por criação do frontend para funcionalidade de adição de requisitos das normas e tela inicial, exibida ao usuário após o login. Também responsável pela criação do Middleware para validar o login dos usuários.\n\n2° Sprint\n3° Sprint"
     }
 ];
 
 let listaCursos = [
     {
         id: 1,
-        titulo: "Bootcamp Python e Pandas",
-        resumo: "Formação intensiva em análise de dados.",
-        imagem: "img/placeholder.png",
-        tags: ["Python", "Dados"],
-        descricaoCompleta: "Curso focado em extração, limpeza e visualização de grandes volumes de dados.",
-        pdfLink: "#" 
+        titulo: "Escola de Inovadores",
+        resumo: "Transformar ideias em modelos de negócios, abrangendo conceitos de startup, pitch e validação de produto.",
+        imagem: "https://portfolio-ten-kappa-xnx9la2ft8.vercel.app/img/imagem_escola.png",
+        tags: ["Certificado"],
+        descricaoCompleta: "Curso focado em transformar ideias em modelos de negócios, abrangendo conceitos de startup, pitch e validação de produto.",
+        pdfLink: "https://portfolio-ten-kappa-xnx9la2ft8.vercel.app/arquivos/CERTIFICADO_-_2025-2.pdf"
+    },
+    {
+        id: 1773691741946,
+        titulo: "Introdução ao Scrum",
+        resumo: "Introdução aos conceitos e práticas do Scrum, uma metodologia ágil para gerenciamento de projetos de software.",
+        imagem: "https://portfolio-ten-kappa-xnx9la2ft8.vercel.app/img/imagem_scrum.png",
+        tags: ["Certificado"],
+        descricaoCompleta: "Introdução aos conceitos e práticas do Scrum, uma metodologia ágil para gerenciamento de projetos de software.",
+        pdfLink: "https://portfolio-ten-kappa-xnx9la2ft8.vercel.app/arquivos/14502219_certificado_Fgv.pdf"
     }
 ];
 
 // =========================================================
-// 3. O MOTOR DE RENDERIZAÇÃO E SAUDAÇÃO
+// 2. O MOTOR DE RENDERIZAÇÃO
 // =========================================================
-document.addEventListener('DOMContentLoaded', async () => {
+document.addEventListener('DOMContentLoaded', () => {
     atualizarSaudacao();
     renderizarTudo(); 
-    await carregarDadosDoBanco(); 
 });
 
 function atualizarSaudacao() {
+    // REQUISITO DE JS: Estrutura de Decisão (if/else)
     const horaAtual = new Date().getHours();
     const textoSaudacao = document.getElementById('greeting-text');
     const gifSaudacao = document.getElementById('greeting-gif');
@@ -75,16 +92,20 @@ function atualizarSaudacao() {
 }
 
 function renderizarTudo() {
+   
     document.getElementById('edit-nome').innerText = dadosPerfil.nome;
     document.getElementById('edit-subtitulo').innerText = dadosPerfil.subtitulo;
     document.getElementById('edit-foto').src = dadosPerfil.foto;
     document.getElementById('edit-sobre').innerText = dadosPerfil.sobre;
+    document.getElementById('edit-formacao').innerText = dadosPerfil.formacao;
+    document.getElementById('edit-contato').innerText = dadosPerfil.contato;
 
+    // REQUISITO DE JS: Comando de Repetição (forEach / Loop)
     const containerStacks = document.getElementById('container-stacks');
     containerStacks.innerHTML = '';
     listaStacks.forEach(stack => {
         containerStacks.innerHTML += `
-            <div class="col-md-3 stack-item" data-id="${stack.id}">
+            <div class="col-md-4 col-lg-3 stack-item" data-id="${stack.id}">
                 <div class="card-tech" onclick="toggleCard(this)">
                     <button class="btn-delete-item" style="display:none;" onclick="deletarStack(${stack.id}, event)">X</button>
                     <div class="card-content">
@@ -108,6 +129,7 @@ function renderizarTudo() {
     containerCursos.innerHTML = '';
     containerModais.innerHTML = '';
 
+    // Repetição Projetos
     listaProjetos.forEach(proj => {
         let tagsHTML = proj.tags.map(tag => `<span class="badge bg-primary">${tag}</span>`).join(' ');
         
@@ -133,11 +155,10 @@ function renderizarTudo() {
                 </div>
             </div>
         `;
-
-        // CORREÇÃO: Passando a etiqueta "modal-projeto" para o JS achar depois
         containerModais.innerHTML += criarHTMLModal(`modalProj-${proj.id}`, proj.id, "Sobre o Projeto", proj.descricaoCompleta, "projeto-modal-desc", "modal-projeto");
     });
 
+    // Repetição Cursos
     listaCursos.forEach(curso => {
         let tagsHTML = curso.tags.map(tag => `<span class="badge bg-primary">${tag}</span>`).join(' ');
         
@@ -163,13 +184,11 @@ function renderizarTudo() {
                 </div>
             </div>
         `;
-
-        // CORREÇÃO: Passando a etiqueta "modal-curso" para o JS achar depois
         containerModais.innerHTML += criarHTMLModal(`modalCurso-${curso.id}`, curso.id, "Sobre o Curso", curso.descricaoCompleta, "curso-modal-desc", "modal-curso");
     });
 }
 
-// CORREÇÃO: A função agora aceita a classeDoModal e injeta no HTML
+// REQUISITO DE JS: Funções
 function criarHTMLModal(idModal, idItem, titulo, descricao, classeDescricao, classeDoModal) {
     return `
         <div class="modal fade ${classeDoModal}" id="${idModal}" data-id="${idItem}" tabindex="-1" aria-hidden="true">
@@ -198,34 +217,28 @@ function toggleCard(element) {
 }
 
 // =========================================================
-// 4. LÓGICA DO MODO DESENVOLVEDOR (Data-Driven)
+// 3. MODO DESENVOLVEDOR E EDIÇÃO LOCAL
 // =========================================================
-async function verificarSenha() {
+function verificarSenha() {
     const campoSenha = document.getElementById("senhaAdmin");
     const senhaDigitada = campoSenha.value;
     
-    try {
-        const resposta = await fetch('/api/login', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ senhaDigitada: senhaDigitada })
-        });
+    // REQUISITO DE JS: Estrutura de Decisão na validação do formulário
+    if (senhaDigitada === "") {
+        alert("O campo de senha não pode estar vazio.");
+        return;
+    }
 
-        const dados = await resposta.json();
-
-        if (dados.sucesso) {
-            const modalEl = document.getElementById('modalAdmin');
-            const modalObj = bootstrap.Modal.getInstance(modalEl) || bootstrap.Modal.getOrCreateInstance(modalEl);
-            if (modalObj) modalObj.hide();
-            
-            campoSenha.value = ""; 
-            ativarModoEdicao();
-        } else {
-            alert("Senha incorreta!");
-            campoSenha.value = ""; 
-        }
-    } catch (e) {
-        alert("Erro. Verifique se a API no Vercel está rodando.");
+    if (senhaDigitada === "dsm") { // Senha fixa local
+        const modalEl = document.getElementById('modalAdmin');
+        const modalObj = bootstrap.Modal.getInstance(modalEl) || bootstrap.Modal.getOrCreateInstance(modalEl);
+        if (modalObj) modalObj.hide();
+        
+        campoSenha.value = ""; 
+        ativarModoEdicao();
+    } else {
+        alert("Senha incorreta!");
+        campoSenha.value = ""; 
     }
 }
 
@@ -283,7 +296,7 @@ function editarTags(id, tipo) {
     const listaAlvo = tipo === 'projeto' ? listaProjetos : listaCursos;
     const item = listaAlvo.find(p => p.id === id);
     
-    const textoTags = prompt("Digite as tags separadas por vírgula (ex: Python, Flask):", item.tags.join(", "));
+    const textoTags = prompt("Digite as tags separadas por vírgula (ex: HTML, CSS):", item.tags.join(", "));
     if(textoTags !== null) {
         item.tags = textoTags.split(",").map(t => t.trim()).filter(t => t !== "");
         renderizarTudo();
@@ -292,18 +305,18 @@ function editarTags(id, tipo) {
 }
 
 function editarImagemElemento(imgElement) {
-    const novaURL = prompt("URL da nova imagem:", imgElement.src);
+    const novaURL = prompt("URL ou caminho da nova imagem (ex: img/minha_foto.png):", imgElement.src);
     if(novaURL) imgElement.src = novaURL;
 }
 
 function adicionarStack() {
     extrairDadosDaTela();
-    const nome = prompt("Nome da Tecnologia:");
+    const nome = prompt("Nome da Competência:");
     if(!nome) return;
     listaStacks.push({
         id: Date.now(),
         nome: nome,
-        icone: prompt("Classe do ícone DevIcon:", "devicon-javascript-plain"),
+        icone: prompt("Classe do ícone DevIcon (ou outro):", "devicon-javascript-plain"),
         descricao: "Descrição curta..."
     });
     renderizarTudo();
@@ -312,7 +325,7 @@ function adicionarStack() {
 
 function deletarStack(id, event) {
     event.stopPropagation();
-    if(confirm("Excluir esta tecnologia?")) {
+    if(confirm("Excluir esta competência?")) {
         extrairDadosDaTela();
         listaStacks = listaStacks.filter(s => s.id !== id);
         renderizarTudo();
@@ -370,14 +383,14 @@ function deletarCurso(id, event) {
     }
 }
 
-// =========================================================
-// 5. PONTE COM O SUPABASE (Lê do Banco / Salva no Banco)
-// =========================================================
 function extrairDadosDaTela() {
+    // Mesma lógica de antes, varre os inputs editáveis
     dadosPerfil.nome = document.getElementById('edit-nome').innerText;
     dadosPerfil.subtitulo = document.getElementById('edit-subtitulo').innerText;
     dadosPerfil.foto = document.getElementById('edit-foto').src;
     dadosPerfil.sobre = document.getElementById('edit-sobre').innerText;
+    dadosPerfil.formacao = document.getElementById('edit-formacao').innerText;
+    dadosPerfil.contato = document.getElementById('edit-contato').innerText;
 
     document.querySelectorAll('.stack-item').forEach(el => {
         const id = parseInt(el.getAttribute('data-id'));
@@ -410,7 +423,6 @@ function extrairDadosDaTela() {
         }
     });
 
-    // AGORA O JAVASCRIPT ACHA ELES AQUI Ó:
     document.querySelectorAll('.modal-projeto, .modal-curso').forEach(el => {
         const id = parseInt(el.getAttribute('data-id'));
         const isProjeto = el.classList.contains('modal-projeto');
@@ -425,44 +437,11 @@ function extrairDadosDaTela() {
     });
 }
 
-async function salvarAlteracoes() {
-    document.getElementById("btnSalvarGeral").innerText = "Salvando...";
-    
+function salvarAlteracoes() {
     extrairDadosDaTela(); 
-
-    const updates = [
-        { chave: 'perfil', valor: JSON.stringify(dadosPerfil) },
-        { chave: 'stacks', valor: JSON.stringify(listaStacks) },
-        { chave: 'projetos', valor: JSON.stringify(listaProjetos) },
-        { chave: 'cursos', valor: JSON.stringify(listaCursos) }
-    ];
-
-    const { error } = await meuBanco.from('site_content').upsert(updates);
-
-    if (error) {
-        alert("Erro ao salvar: " + error.message);
-        document.getElementById("btnSalvarGeral").innerText = "💾 Salvar no Banco";
-    } else {
-        alert("Sucesso! Banco de Dados atualizado e limpo.");
-        location.reload(); 
-    }
-}
-
-async function carregarDadosDoBanco() {
-    const { data, error } = await meuBanco.from('site_content').select('*');
-    if (error) return;
-
-    if (data && data.length > 0) {
-        data.forEach(item => {
-            try {
-                if (item.chave === 'perfil') dadosPerfil = JSON.parse(item.valor);
-                if (item.chave === 'stacks') listaStacks = JSON.parse(item.valor);
-                if (item.chave === 'projetos') listaProjetos = JSON.parse(item.valor);
-                if (item.chave === 'cursos') listaCursos = JSON.parse(item.valor);
-            } catch (e) {
-                console.log("Ignorando formato de dados antigo.");
-            }
-        });
-        renderizarTudo(); 
-    }
+    renderizarTudo();
+    alert("Alterações aplicadas na tela atual com sucesso! (Lembre-se: como não há banco de dados, ao recarregar a página os dados voltarão ao estado inicial do código).");
+    
+    
+    document.getElementById("btnSalvarGeral").innerText = "💾 Edições Aplicadas";
 }

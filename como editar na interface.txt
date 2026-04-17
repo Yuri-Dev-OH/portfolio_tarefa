@@ -1,0 +1,2 @@
+no final da pagina tem um texto "modo desenvolvedor", clique.
+a senha é: dsm
